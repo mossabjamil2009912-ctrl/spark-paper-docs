@@ -40,7 +40,7 @@ export function ServiceLinkSettings() {
               <h2 className="text-lg font-bold text-primary">رابط النشر / الخدمة</h2>
               <button type="button" aria-label="إغلاق" onClick={() => setOpen(false)}><X className="h-5 w-5" /></button>
             </div>
-            <input dir="ltr" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://my-site.lovable.app"
+            <input dir="ltr" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com"
               className="w-full rounded-xl border bg-background px-3 py-2 text-sm" />
             <div className="mt-3 grid grid-cols-2 gap-2 text-sm font-bold">
               <button type="button" onClick={save} className="flex items-center justify-center gap-1 rounded-xl bg-primary px-3 py-2 text-primary-foreground"><Check className="h-4 w-4" />حفظ</button>

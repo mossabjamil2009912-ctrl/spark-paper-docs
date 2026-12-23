@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build:pages": "GITHUB_PAGES=true VITE_STATIC_PAGES=true vite build"
+    "build:pages": "GITHUB_PAGES=true VITE_STATIC_PAGES=true vite build --config vite.portable.config.ts",
+    "dev:portable": "vite dev --config vite.portable.config.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

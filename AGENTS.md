@@ -40,3 +40,5 @@ use the editor.
 - Carry source weight, point size and baseline through text extraction, draft items and vector export; never resize edited source text to fit the original line width because doing so changes its formatting.
 - Read PDF font descriptor weight/ForceBold independently of reusable font programs, and choose fallback export faces from the retained numeric weight; unusable subsets and remapped PDF.js fonts must not erase boldness.
 - Preserve explicit whitespace fragments from PDF extraction and use the source font's space advance to infer missing word gaps, with a geometric fallback when that metric is unavailable.
+
+- Keep `vite.portable.config.ts` as the standard static GitHub Pages build, independent of Lovable configuration; retain `vite.config.ts` for editor compatibility so portable delivery does not break the live preview.

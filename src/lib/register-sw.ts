@@ -11,8 +11,6 @@ function refused(): boolean {
   const h = window.location.hostname.toLowerCase();
   const label = h.split(".")[0] ?? "";
   if (PREVIEW_ROOTS.some((r) => h.endsWith(r)) && (PREVIEW_LABEL.test(label) || /^project--.+-dev$/.test(label))) return true;
-  if (h === "id-preview--79d26cdc-f07f-4b7f-a0c0-b5ebd6ee04b3.lovable.app") return true;
-  if (h === "id-preview--0573fefc-129b-4cc6-819f-f4abc3de6717.lovable.app") return true;
   for (const d of ["lovableproject.com", "lovableproject-dev.com", "beta.lovable.dev"]) {
     if (h === d || h.endsWith("." + d)) return true;
   }

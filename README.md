@@ -1,39 +1,55 @@
-# Paper Spark Pdf Studio
+# أكتس — أدوات PDF وExcel
 
-اريد موقع يسمح لتعديل الpdf هل ممكن
+هذا المستودع هو نسخة المصدر الكاملة للمشروع. لا يحتاج تنزيل كود من مشروع سابق. يشمل الصفحات، تعديل النصوص والصور، الدمج والتقسيم والتنظيم والضغط والأختام والتحويل والترجمة، الخطوط المحلية والشعار والأيقونات وإعداد العمل دون إنترنت.
 
-This project was built with [Lovable](https://lovable.dev).
+## التشغيل
 
-**Live app**: https://paper-spark-pdf-studio.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/79d26cdc-f07f-4b7f-a0c0-b5ebd6ee04b3).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+ثبّت Node.js 22 وBun، ثم من المجلد الذي يحتوي `package.json`:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install --frozen-lockfile
+bun run dev:portable
+```
+
+افتح العنوان الذي يظهر في نافذة التشغيل. `dev:portable` يستخدم إعداد Vite قياسيًا؛ أما `dev` و`build` فباقيان لتوافق المعاينة والنشر داخل محرر Lovable. لا يحتاج نشر GitHub Pages إلى استضافة Lovable أو حزمة إعدادها أثناء البناء.
+
+## الاختبارات
+
+```sh
+bun run test -- --maxWorkers=2
 ```
 
 ## النشر على GitHub Pages
 
-1. في المستودع: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-2. أي دفع إلى الفرع `main` يشغّل `.github/workflows/deploy.yml` فيبني الموقع (`bun run build:pages`) وينشره.
-3. الرابط: https://mossabjamil2009912-ctrl.github.io/spark-paper-docs/
+1. ارفع محتويات هذا المجلد كاملة إلى مستودع GitHub، بما فيها `.github` و`public` و`src` و`bun.lock` وملفات الإعداد.
+2. من **Settings → Pages → Source** اختر **GitHub Actions**.
+3. دفع التعديلات إلى `main` يشغّل ملف النشر الوحيد `.github/workflows/deploy.yml`.
+4. يبني الأمر التالي الملفات الجاهزة للنشر داخل `dist/client`:
 
-ملاحظة: ميزة «ترجمة المستندات» تحتاج خادماً (مفتاح الذكاء الاصطناعي لا يوضع في المتصفح)، لذلك لا تعمل على GitHub Pages؛ بقية الأدوات تعمل بالكامل داخل المتصفح.
+```sh
+bun run build:pages
+```
 
-### حزمة Android عبر PWABuilder
-1. افتح https://www.pwabuilder.com وأدخل رابط الموقع أعلاه.
-2. Package for stores → Android → حدّد Package ID ثم Generate، وحمّل الحزمة.
-3. ارفع ملف `assetlinks.json` الناتج إلى `public/.well-known/` (يحتاج أن يكون على جذر النطاق، انظر الملاحظة في التعليمات).
+الإعداد الافتراضي للنطاق المخصص **actes.tech**، والمحافظة عليه مقصودة. `public/CNAME` يحمل هذا النطاق. عند نقل المشروع لنطاق مختلف، غيّر هذا الملف وإعداد النطاق في GitHub Pages. عند استخدام رابط المستودع تحت مسار فرعي، أزل `CNAME` واضبط `PAGES_BASE=/اسم-المستودع/` في خطوة البناء؛ راجع أيضًا `start_url` و`scope` وروابط الأيقونات في ملفي manifest لتطابق المسار الجديد.
+
+## الاستقلال والقيود
+
+- أدوات PDF وExcel تعالج المستندات في المتصفح. الخطوط والشعار والأيقونات محلية ولا تُجلب من مشروع قديم؛ خطوط الواجهة محفوظة أيضًا داخل `public/fonts/interface`.
+- تنزيل الحزم عند `bun install` يحتاج الإنترنت، لكن الموقع المبني لا يجلب كودًا من المستودع القديم.
+- **الترجمة ليست خدمة محلية**: يحتفظ المصدر بكودها، الذي يحتاج خادمًا ومفتاح خدمة الذكاء الاصطناعي. GitHub Pages يستضيف ملفات ثابتة فقط، لذلك الترجمة غير متاحة هناك دون خدمة إضافية. لا تضع أي مفتاح في المتصفح أو GitHub أو ملف ZIP. إبقاء الكود لا يعني أن خدمة الترجمة أصبحت مستقلة عن مزودها.
+- الملفات الخاصة بالمعاينة وإبلاغ الأخطاء داخل Lovable لا تفرض استخدام استضافتها؛ لا تُحذف من نسخة المصدر حتى لا تتضرر المعاينة.
+- النسخة المضغوطة لا تحتوي `.git` أو `node_modules` أو ملفات الأسرار أو التخزين المؤقت. يعيد `bun install --frozen-lockfile` تثبيت الحزم المحددة.
+
+## التأكد من اكتمال النسخة المستوردة
+
+الحزمة المُسلَّمة تحتوي `PROJECT-FILES.sha256` يذكر مسار وبصمة كل ملف مصدر. احفظ ملف ZIP كنسخة مرجعية، واستورد محتوياته كاملة بدل نسخ مقتطفات أو ملف واحد. تستطيع على نظام يدعم sha256sum تنفيذ:
+
+```sh
+sha256sum -c PROJECT-FILES.sha256
+```
+
+لا تدخل ملفاتك الشخصية أو مستندات PDF التي تعدلها ضمن نسخة المصدر.
+
+## التثبيت على Android
+
+افتح موقعك المنشور عبر HTTPS وثبّته من المتصفح. لتجهيز حزمة متجر عبر PWABuilder، أدخل رابط موقعك في https://www.pwabuilder.com واتبع إعداد Android. ملف `public/.well-known/assetlinks.json` يحتاج القيم الحقيقية لحزمة تطبيقك وشهادة توقيعها؛ لا تعتبره إثبات ارتباط قبل تحديثه بالقيم الصحيحة.

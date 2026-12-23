@@ -1,0 +1,4 @@
+Local copies of the Google Fonts stylesheet and font files used by the original interface.
+Source: https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap
+Families: Amiri, IBM Plex Sans Arabic, Reem Kufi, Noto Sans, Noto Serif, Noto Sans Mono.
+These families are distributed under the SIL Open Font License. See OFL.txt.
